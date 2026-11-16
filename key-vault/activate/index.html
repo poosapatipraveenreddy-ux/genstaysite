@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<title>Activate Key Vault Pro</title>
+<link rel="icon" type="image/png" href="/key-vault/icons/128.png">
+<style>
+:root { --bg:#f6f8f7; --card:#fff; --ink:#142027; --mute:#52646c; --line:#dce3e1; --acc:#0f766e; --acc-ink:#fff; --soft:#e2f2ef; color-scheme: light dark; }
+@media (prefers-color-scheme: dark) { :root { --bg:#10151a; --card:#182027; --ink:#e7edf0; --mute:#9aa8b1; --line:#2a343c; --acc:#3cc4b3; --acc-ink:#06201d; --soft:#16322f; } }
+* { box-sizing: border-box; }
+body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; }
+main { max-width:620px; margin:0 auto; padding:48px 20px 80px; }
+h1 { font-size:30px; letter-spacing:-0.02em; margin:0 0 8px; }
+p { margin:8px 0; color:var(--mute); }
+.card { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:20px; margin:22px 0; }
+.key { font:600 17px ui-monospace,Menlo,Consolas,monospace; word-break:break-all; background:var(--bg); border:1px dashed var(--line); border-radius:10px; padding:14px; margin:10px 0 14px; user-select:all; }
+button { background:var(--acc); color:var(--acc-ink); border:0; border-radius:10px; padding:11px 18px; font-weight:600; font-size:15px; cursor:pointer; }
+ol { padding-left:22px; } li { margin:8px 0; }
+a { color:var(--acc); }
+.small { font-size:14px; }
+[hidden] { display:none !important; }
+</style>
+</head>
+<body>
+<main>
+<h1>Thank you for subscribing</h1>
+<p>Your Key Vault Pro license key is below. It was also emailed to you.</p>
+
+<div class="card" id="has" hidden>
+  <strong>Your license key</strong>
+  <div class="key" id="key"></div>
+  <button id="copy">Copy key</button>
+</div>
+<div class="card" id="none" hidden>
+  <strong>Your key is in your email</strong>
+  <p>We could not show it on this page. Check the email you received after paying. If you cannot find it, use the customer portal link below.</p>
+</div>
+
+<div class="card">
+  <strong>Activate it in 3 steps</strong>
+  <ol>
+    <li>Open Key Vault in your browser and unlock it.</li>
+    <li>Open <strong>Settings</strong>, then <strong>Upgrade</strong> in the side panel (or Settings, then Plan in the dashboard).</li>
+    <li>Paste the key and press <strong>Activate</strong>.</li>
+  </ol>
+  <p class="small">One key works on up to 3 devices. Enter it once on each device.</p>
+</div>
+
+<p class="small" id="portal" hidden>Lost your key or want to cancel? <a id="plink" rel="noopener">Open your customer portal</a>.</p>
+<p class="small">Questions: <a href="mailto:genstay.in@gmail.com">genstay.in@gmail.com</a> &middot; <a href="/key-vault">Back to Key Vault</a></p>
+</main>
+<script>
+  // Paste your Dodo Customer Portal link here (leave empty to hide the line above).
+  const PORTAL_URL = 'https://customer.dodopayments.com/login/bus_0NrdFNAHqHrPy1S7Rip06';
+  const NAMES = ['license_key', 'licenseKey', 'license', 'key'], UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+  const q = new URLSearchParams(location.search);
+  let key = NAMES.map(n => q.get(n)).find(Boolean) || [...q.values()].find(v => UUID.test(v)) || '';
+  if (location.search) history.replaceState(null, '', location.pathname); // keep the key out of the address bar and history
+  document.getElementById(key ? 'has' : 'none').hidden = false;
+  if (key) {
+    document.getElementById('key').textContent = key;
+    document.getElementById('copy').onclick = async e => { try { await navigator.clipboard.writeText(key); e.target.textContent = 'Copied'; } catch { e.target.textContent = 'Select the key and copy it'; } };
+  }
+  if (PORTAL_URL) { document.getElementById('plink').href = PORTAL_URL; document.getElementById('portal').hidden = false; }
+</script>
+</body>
+</html>
