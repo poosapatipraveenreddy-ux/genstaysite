@@ -4,7 +4,10 @@
   "rewrites": [
     { "source": "/threads", "destination": "/threads-card" },
     { "source": "/ai-adventure", "destination": "/a-z-ai" },
-    { "source": "/az-ai", "destination": "/a-z-ai" }
+    { "source": "/az-ai", "destination": "/a-z-ai" },
+    { "source": "/learn-ai", "destination": "/a-z-ai" },
+    { "source": "/ai-for-kids", "destination": "/a-z-ai" },
+    { "source": "/kids-ai", "destination": "/a-z-ai" }
   ],
   "headers": [
     {
